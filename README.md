@@ -66,6 +66,19 @@ ai-manifest scan /path/to/my-ai-repo --format markdown -o SYSTEM_CARD.md
 
 ---
 
+### 5. Enforce Pinned Versions in CI (`--strict`)
+```bash
+ai-manifest scan /path/to/my-ai-repo --strict
+```
+
+## Regulatory Alignment (EU AI Act & NIST AI RMF)
+
+| Standard / Clause | How `ai-manifest` Helps | Output Artifact |
+| :--- | :--- | :--- |
+| **EU AI Act Art. 53** | Inventories foundation models, inference runtimes, and versions | `--format cyclonedx`, `--format json` |
+| **NIST AI RMF (MAP 1.1 / 2.3)** | Maps AI components, vector stores, and orchestration dependencies | `--format markdown`, `--format html` |
+| **Supply-Chain Pinning Gate** | Fails CI when unpinned/unversioned AI components are detected | `--strict` |
+
 ## Sample Terminal Output
 
 ```
