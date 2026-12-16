@@ -26,6 +26,7 @@ def build_parser() -> argparse.ArgumentParser:
     scan_parser.add_argument("path", nargs="?", default=".", help="Root directory to scan (default: current directory)")
     scan_parser.add_argument("--format", choices=["table", "markdown", "json", "cyclonedx", "html"], default="table", help="Output format")
     scan_parser.add_argument("-o", "--output", help="Write manifest output to file")
+    scan_parser.add_argument("--strict", action="store_true", help="Exit with code 1 if any detected component has no pinned version")
 
     return parser
 
@@ -57,6 +58,9 @@ def handle_scan(args: argparse.Namespace) -> int:
     else:
         print(out)
 
+    if getattr(args, "strict", False):
+        if any(not getattr(c, "version", None) for c in manifest.components):
+            return 1
     return 0
 
 
